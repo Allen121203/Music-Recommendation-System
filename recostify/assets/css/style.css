@@ -1,0 +1,135 @@
+/* File: assets/css/style.css */
+
+/* General Layout */
+body {
+    background: #61A4F1; /* Sky Blue */
+    color: #fff;
+    font-family: Arial, sans-serif;
+}
+
+a { text-decoration: none; }
+
+/* Ensure all cards look consistent */
+.card {
+    background: #EFEFEF;
+    color: #232323;
+    border-radius: 10px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 0.5rem; /* ✅ ensure same padding across */
+}
+
+.btn-primary {
+    background: #232323;
+    border: none;
+}
+.btn-primary:hover {
+    background: #61A4F1;
+    color: #fff;
+}
+
+/* Sidebar */
+.sidebar {
+    background: #232323; /* Black */
+    color: #fff;
+    min-height: 100vh;
+    width: 220px;
+}
+.sidebar h3 {
+    color: #61A4F1;
+    font-weight: bold;
+}
+.sidebar .nav-link {
+    color: #fff;
+    padding: 10px;
+    border-radius: 6px;
+}
+.sidebar .nav-link.active,
+.sidebar .nav-link:hover {
+    background: #61A4F1;
+    color: #fff;
+}
+
+/* Rating Stars */
+.rating-star {
+    font-size: 20px;
+    color: #bbb;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.rating-star:hover,
+.rating-star.active {
+    color: #61A4F1;
+}
+
+/* Playlist Modal */
+.modal-content {
+    border-radius: 12px;
+    background: #232323;
+    color: #fff;
+}
+
+/* Normalize album/playlist images */
+.card-img-top {
+    height: 180px;          /* fixed image height */
+    object-fit: cover;      /* crop instead of stretch */
+}
+
+/* Push rating + buttons to bottom in songs */
+.card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-body .mt-auto {
+    margin-top: auto;
+}
+
+
+
+/* Limit dashboard content width for consistency */
+#contentArea {
+    max-width: 1200px;   /* adjust as needed (Bootstrap's lg container size) */
+    margin: 0 auto;      /* center it */
+}
+.recPlaylistCard, 
+.playlistCard {
+    cursor: pointer;
+}
+.rating-heart {
+    display: inline-block;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+    user-select: none;
+
+    color: #fff;                     /* white fill */
+    -webkit-text-stroke: 2px #000;   /* black outline (Chromium/WebKit) */
+    text-shadow:                     /* fallback outline for Firefox */
+      -1px -1px 0 #000,
+       1px -1px 0 #000,
+      -1px  1px 0 #000,
+       1px  1px 0 #000;
+
+    transition: color 0.2s ease;
+}
+
+.rating-heart.active {
+    color: #e74c3c;                  /* solid red when liked */
+    -webkit-text-stroke: 0;
+    text-shadow: none;
+}
+
+
+/* Make admin playlist cards obviously clickable (like My Playlists) */
+.adminPlaylistCard {
+  cursor: pointer;
+}
+
+/* Keep controls inside with normal cursor */
+.adminPlaylistCard .btn,
+.adminPlaylistCard .dropdown-menu {
+  cursor: default;
+}
